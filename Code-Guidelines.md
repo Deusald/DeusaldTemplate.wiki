@@ -199,6 +199,10 @@ namespace Template
 3) Site used to generate test names: http://www.unit-conversion.info/texttools/random-string-generator/
 4) Each test should have summary comment that describe test purpose. We can state there under what condition we are testing and what is the expected results.
 5) If we are testing method or property such a test must have an attribute [TestOf] where with the help of `nameof()` expression we state what is the name of testing method/property.
+6) Each test should contain 3 steps:
+* Arrange
+* Act
+* Assert
 
 ## 5. Nullables
 1) If project uses nullable then some rules apply while interacting with database attributes:
