@@ -24,7 +24,7 @@
         - Ui
 3. _Data  
 &nbsp;&nbsp; _(Folder for all Scriptable Object type of assets.)_
-    - Presets  
+    - Game  
     &nbsp;&nbsp; _(Scriptable objects which allow for game balance.  
     &nbsp;&nbsp; For example: the amount of health of certain creature, the durability of the element, etc. )_  
     - Settings  
