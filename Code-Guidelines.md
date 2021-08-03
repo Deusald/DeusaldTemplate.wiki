@@ -16,8 +16,8 @@ If not stated otherwise here, [this document](https://www.dofactory.com/referenc
 2) Smaller classes, e.g. containing 1-2 fields, 1-2 properties and 1-2 methods do not need to be divided to regions, as in that case it usually decreases readability.
 3) The regions should come strictly in the order presented below (from top to bottom):
 *  Types
-*  Variables
 *  Properties
+*  Variables
 *  Special Methods
 *  Init Methods
 *  Public Methods
@@ -28,7 +28,18 @@ If not stated otherwise here, [this document](https://www.dofactory.com/referenc
 7) **Types Region**
 
 	a) This region contains definitions of types used by that specific class.
-8) **Variables Region**
+
+8) **Properties Region**
+
+	a) This region holds the properties of the class. 
+
+	b) The properties should be used to grant public access in place of public variables, either only `Get` or both `Get` and `Set`. 
+
+	c) The properties' names should be written in PascalCase. 
+
+	d) **Fully private trivial properties, e.g. `private int Prop {get; set;}` should be avoided** - just use a variable instead).
+
+9) **Variables Region**
 
 	a) This region holds the variables and fields of the class.
 
@@ -60,16 +71,6 @@ If not stated otherwise here, [this document](https://www.dofactory.com/referenc
 	i) Events shall not be hacked (defining a public method that invokes an event and can be called from outside the class) - that defeats the purpose.
 
 	j) Events with arguments like `System.Action<T1, T2 ...>` should contain only one argument of generic type (so only `Action` and `Action<type>`). For more arguments passed in an event, a dedicated strong type should be defined, as in: `Action<StrongActionType>` with the definition `public struct StrongActionType {int value1, float value2}`
-
-9) **Properties Region**
-
-	a) This region holds the properties of the class. 
-
-	b) The properties should be used to grant public access in place of public variables, either only `Get` or both `Get` and `Set`. 
-
-	c) The properties' names should be written in PascalCase. 
-
-	d) **Fully private trivial properties, e.g. `private int Prop {get; set;}` should be avoided** - just use a variable instead).
 
 10) **Special Methods Region**
 
@@ -120,6 +121,14 @@ namespace Template
 		
         #endregion Types
 		
+	#region Properties
+		
+	public int PublicProperty { get; private set; }
+
+        public int PublicInspectorVariable => inspectorVariable;
+		
+	#endregion Properties
+
         #region Variables
 		
         public const int PublicConstVariable = 7;
@@ -145,14 +154,6 @@ namespace Template
         private const int _PrivateConstVariable = 5;
 
         #endregion Variables
-		
-	#region Properties
-		
-	public int PublicProperty { get; private set; }
-
-        public int PublicInspectorVariable => inspectorVariable;
-		
-	#endregion Properties
 		
 	#region Special Methods
 		
