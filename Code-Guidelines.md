@@ -131,7 +131,7 @@ namespace Template
 
         #region Variables
 		
-        public const int PublicConstVariable = 7;
+        public const int PUBLIC_CONST_VARIABLE = 7;
 
         public readonly int publicReadonlyVariable; // use property with only `get` instead
 
@@ -151,7 +151,7 @@ namespace Template
 
         private readonly int _PrivateReadonlyVariable;
 
-        private const int _PrivateConstVariable = 5;
+        private const int _PRIVATE_CONST_VARIABLE = 5;
 
         #endregion Variables
 		
