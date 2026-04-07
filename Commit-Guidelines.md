@@ -15,7 +15,7 @@ Based on: [Semantic Commit Messages](https://gist.github.com/joshbuchea/6f47e86d
 
 #### _language_:
 - always in English
-- comments should be written with the use of past (preferable) or past simple
+- comments should be written with the use of past simple
 - comments have to be brief and informative
 
 #### _type_:  
