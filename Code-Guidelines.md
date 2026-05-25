@@ -196,11 +196,14 @@ namespace Template
 
 ## 4. Tests
 1) Each program should have tests for each functionality.
-2) Tests are named using specific set of upper case letters. Letters that were chosen are distinguishable among others. The name consist of 5 random chosen letters. The chosen letters are:`ABCDEFGHKLMNPRSTWXYZ`
-3) Site used to generate test names: http://www.unit-conversion.info/texttools/random-string-generator/
-4) Each test should have summary comment that describe test purpose. We can state there under what condition we are testing and what is the expected results.
-5) If we are testing method or property such a test must have an attribute [TestOf] where with the help of `nameof()` expression we state what is the name of testing method/property.
-6) Each test should contain 3 steps:
+2) Tests are named using the `[Subject]_[Action/Condition]_[ExpectedResult]` pattern, where each segment is PascalCase and segments are separated by underscores. Include only the segments relevant to the test — not all three are always required. Examples:
+`PrecisionClock_Base`
+`CoRoCtrl_WaitForCondition`
+`Glicko_GetWinProbability_EqualPlayers_IsHalf`
+`SerializableEnumCache_Read_WireValueDoesNotFitEnumStorage_ThrowsInvalidOperationException`
+3) Each test should have summary comment that describe test purpose. We can state there under what condition we are testing and what is the expected results.
+4) If we are testing method or property such a test must have an attribute [TestOf] where with the help of `nameof()` expression we state what is the name of testing method/property.
+5) Each test should contain 3 steps:
 * Arrange
 * Act
 * Assert
